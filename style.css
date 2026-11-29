@@ -1,0 +1,501 @@
+*
+{
+    box-sizing: border-box;
+}
+
+:root
+{
+    color-scheme: light;
+    --paper: #f3f6f2;
+    --ink: #17382b;
+    --accent: #285741;
+    --accent-hover: #1c4130;
+    --line: #cdd8ce;
+    --field: #fcfdfb;
+    scroll-padding-top: var(--header-height, 6rem);
+}
+
+:root[data-theme="dark"]
+{
+    color-scheme: dark;
+    --paper: #172019;
+    --ink: #e9f2e9;
+    --field: #202d23;
+    --line: #415346;
+    --accent: #356b50;
+    --accent-hover: #407d5f;
+}
+
+body
+{
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+}
+
+header, main, footer
+{
+    width: 100%;
+}
+
+header, nav, .brand, .header-actions
+{
+    display: flex;
+    align-items: center;
+}
+
+header
+{
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--paper);
+    transition: transform 180ms ease;
+    justify-content: space-between;
+    padding: 1.2rem 4%;
+    gap: 1rem;
+}
+
+.brand
+{
+    gap: 1rem;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.brand strong
+{
+    font-size: 3rem;
+    letter-spacing: -0.08em;
+}
+
+.brand span
+{
+    border-left: 3px solid var(--accent);
+    padding-left: 1rem;
+    line-height: 1.05;
+}
+
+nav
+{
+    margin-left: auto;
+    flex-wrap: wrap;
+    gap: clamp(1rem, 3vw, 3rem);
+}
+
+a
+{
+    color: inherit;
+}
+
+nav a
+{
+    font-weight: 600;
+    text-decoration: none;
+}
+
+nav a:hover
+{
+    text-decoration: underline;
+}
+
+section
+{
+    padding: 3rem 4%;
+}
+
+.hero
+{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 4vw, 4rem);
+    padding: 2.5rem 4% 4rem;
+}
+
+.hero-copy
+{
+    padding: 1.25rem 0;
+}
+
+img
+{
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+.hero-collage
+{
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
+    height: clamp(340px, 39vw, 560px);
+    align-items: center;
+}
+
+.hero-collage img:first-child
+{
+    height: 89%;
+    border-radius: 180px 180px 8px 8px;
+}
+
+.hero-collage img:last-child
+{
+    height: 66%;
+    align-self: end;
+    border-radius: 8px 8px 140px 8px;
+    object-position: center 35%;
+}
+
+.hero .eyebrow
+{
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 0 0 1.5rem;
+}
+
+h1, h2, h3
+{
+    font-family: Arial, sans-serif;
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+    margin: 0;
+}
+
+h1
+{
+    font-size: clamp(3rem, 6.4vw, 6.5rem);
+}
+
+h2
+{
+    font-size: clamp(2rem, 3.2vw, 3.5rem);
+    margin-bottom: 1rem;
+}
+
+h3
+{
+    font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+p
+{
+    font-size: 1.1rem;
+    line-height: 1.55;
+    max-width: 56ch;
+}
+
+.hero p
+{
+    font-size: 1.3rem;
+}
+
+.button
+{
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 1rem 1.5rem;
+    border: 0;
+    border-radius: 2rem;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover
+{
+    background: var(--accent-hover);
+}
+
+.cards, #contact
+{
+    display: grid;
+    gap: 2rem;
+}
+
+.cards
+{
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.cards article
+{
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+.cards img
+{
+    width: clamp(85px, 8.5vw, 125px);
+    height: clamp(110px, 10vw, 150px);
+    flex-shrink: 0;
+    border-radius: 8px;
+    object-position: center 35%;
+}
+
+.cards p
+{
+    font-size: 1rem;
+    margin: 0.5rem 0 0;
+}
+
+.section-heading
+{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-heading h2, .section-heading p
+{
+    margin: 0;
+}
+
+.section-heading p
+{
+    font-size: 1rem;
+}
+
+#programs,
+#about, #events, #contact, footer
+{
+    border-top: 1px solid var(--line);
+}
+
+#contact
+{
+    grid-template-columns: 1fr 1fr;
+}
+
+form
+{
+    display: grid;
+    gap: 0.6rem;
+}
+
+input, textarea
+{
+    padding: 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    width: 100%;
+}
+
+textarea
+{
+    resize: vertical;
+}
+
+form button
+{
+    justify-self: start;
+    margin-top: 0.6rem;
+}
+
+footer
+{
+    padding: 2rem 4%;
+}
+
+header.is-hidden:not(:has(:focus-visible, #menu-toggle[aria-expanded="true"]))
+{
+    transform: translateY(-100%);
+}
+
+.header-actions
+{
+    flex-shrink: 0;
+    gap: 0.25rem;
+    margin-left: 0.5rem;
+    padding-left: 1rem;
+    border-left: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+#theme-toggle
+{
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 2rem;
+    color: var(--ink);
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+}
+
+#theme-toggle:hover
+{
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+#theme-toggle .sun,
+[data-theme="dark"] #theme-toggle .moon
+{
+    display: none;
+}
+
+[data-theme="dark"] #theme-toggle .sun
+{
+    display: inline;
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    header
+    {
+        transition: none;
+    }
+}
+
+:focus-visible
+{
+    outline: 3px solid #2264a1;
+    outline-offset: 3px;
+}
+
+#menu-toggle
+{
+    display: none;
+}
+
+@media (max-width: 720px)
+{
+    html, body
+    {
+        overflow-x: clip;
+    }
+
+    .header-actions
+    {
+        margin-left: auto;
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .brand
+    {
+        gap: 0.5rem;
+    }
+
+    .brand span
+    {
+        padding-left: 0.5rem;
+        font-size: clamp(0.65rem, 2.5vw, 1rem);
+    }
+
+    #menu-toggle
+    {
+        display: grid;
+        place-items: center;
+        flex: 0 0 44px;
+        height: 44px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    header nav
+    {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: min(40%, 11rem);
+        padding: 0.5rem 1rem;
+        background: color-mix(in srgb, var(--paper) 85%, transparent);
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgb(0 0 0 / 10%);
+        align-items: flex-start;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0;
+        max-height: calc(100dvh - var(--header-height, 6rem));
+        overflow-y: auto;
+        --drawer-duration: 340ms;
+        transform: translate3d(0, 0, 0);
+        visibility: visible;
+        transition: transform var(--drawer-duration) cubic-bezier(0.22, 0.75, 0.22, 1), visibility 0s;
+    }
+
+    header nav a
+    {
+        width: 100%;
+        padding-block: 0.85rem;
+    }
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))
+    {
+        header nav
+        {
+            background: linear-gradient(135deg, rgb(255 255 255 / 10%), transparent 55%),
+                        color-mix(in srgb, var(--paper) 55%, transparent);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            backdrop-filter: blur(18px) saturate(145%);
+        }
+    }
+
+    header:has(#menu-toggle[aria-expanded="false"]) nav
+    {
+        transform: translate3d(100%, 0, 0);
+        visibility: hidden;
+        pointer-events: none;
+        transition-delay: 0s, var(--drawer-duration);
+    }
+
+    .hero, .cards, #contact
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero
+    {
+        gap: 1rem;
+        padding-top: 1rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .hero-collage
+    {
+        height: clamp(230px, 60vw, 380px);
+    }
+
+    .section-heading
+    {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .cards img
+    {
+        width: 100px;
+        height: 115px;
+    }
+}
+
+@media (max-width: 720px) and (prefers-reduced-motion: reduce)
+{
+    header nav,
+    header:has(#menu-toggle[aria-expanded="false"]) nav
+    {
+        transition: none;
+    }
+}
